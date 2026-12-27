@@ -1,6 +1,6 @@
-# Publica la versión web en GitHub Pages cada vez que
-# se actualiza main.
-# Es la que se usa desde el iPhone ("Agregar a pantalla de inicio" en Safari).
+# Publica en GitHub Pages el archivo del pasaporte (carpeta archivo/) cada vez
+# que se actualiza main. Es una página estática: los datos y las fotos están
+# cifrados y se abren con la contraseña en el navegador, sin Supabase.
 name: Publicar versión web
 
 on:
@@ -22,23 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      # Sin dominio propio, Pages sirve el sitio en /PassportPlanner/; con
-      # passport.lukychill.com configurado, en la raíz. configure-pages lo detecta.
-      - id: pages
-        uses: actions/configure-pages@v5
-      - name: Ajustar la ruta base
-        run: |
-          jq --arg base "${{ steps.pages.outputs.base_path }}" '.expo.experiments.baseUrl = $base' app.json > app.tmp.json
-          mv app.tmp.json app.json
-      - run: npx expo export --platform web
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: archivo
 
   deploy:
     needs: build

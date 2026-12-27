@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PassportPlanner</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#F4ECD8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Passport" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section class="lock" id="lock">
+        <div class="lock-card">
+          <div class="lock-icon" aria-hidden="true">🛂</div>
+          <h1>PassportPlanner</h1>
+          <p class="muted">Este pasaporte es privado. Ingresá la contraseña para abrirlo.</p>
+          <form id="lock-form" autocomplete="on">
+            <input type="text" name="username" value="pasaporte" autocomplete="username" hidden />
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Contraseña"
+              aria-label="Contraseña"
+              required
+            />
+            <label class="remember">
+              <input type="checkbox" id="remember" checked />
+              Recordarla en este dispositivo
+            </label>
+            <button type="submit" id="unlock">Abrir el pasaporte</button>
+            <p class="error" id="lock-error" role="alert"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <noscript>Necesitás activar JavaScript para ver el pasaporte.</noscript>
+    <script src="app.js"></script>
+  </body>
+</html>
